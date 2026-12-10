@@ -1,0 +1,18 @@
+
+{
+  "name": "git-receipt",
+  "version": "1.0.0",
+  "description": "A personalized GitHub activity receipt generator",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js"
+  },
+  "keywords": [
+    "github",
+    "receipt",
+    "developer",
+    "github-stats"
+  ],
+  "author": "Vaibhav Verma",
+  "license": "MIT"
+}

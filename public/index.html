@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git Receipt</title>
+</head>
+<body>
+
+    <main>
+        <h1>Git Receipt</h1>
+
+        <form id="username-form">
+            <input
+                type="text"
+                id="username-input"
+                placeholder="Enter GitHub username"
+                required
+            >
+
+            <button type="submit">Generate Receipt</button>
+        </form>
+
+        <p id="status"></p>
+
+        <section id="receipt-data" hidden>
+            <div id="receipt-content"></div>
+
+            <button id="download-button" type="button">
+                Download Receipt
+            </button>
+        </section>
+    </main>
+
+    <script type="module" src="./js/app.js"></script>
+
+</body>
+</html>

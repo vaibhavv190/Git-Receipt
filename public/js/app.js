@@ -1,14 +1,5 @@
 import html2canvas from "html2canvas";
-import {
-  fetchGitHubUser,
-  fetchUserRepositories,
-  fetchPullRequestStats,
-  fetchCommitActivity
-} from "./github.js";
-
 import { generateReceipt } from "./receipt.js";
-
-
 
 import {
   calculateRepositoryStats,
@@ -34,28 +25,47 @@ usernameForm.addEventListener("submit", async (event) => {
   try {
     statusElement.textContent = "Fetching GitHub data...";
 
-    const userData = await fetchGitHubUser(username);
-    const repositories = await fetchUserRepositories(username);
+    
+    const response = await fetch(
+      `/api/receipt/${encodeURIComponent(username)}`
+    );
 
-    const repositoryStats = calculateRepositoryStats(repositories);
+    if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(errorData.error || "Unable to fetch GitHub data.");
+    }
 
-    const pullRequestStats = await fetchPullRequestStats(username);
+    const backendData = await response.json();
 
-    const commitData = await fetchCommitActivity(username);
+    // Fetch actual GitHub contribution calendar
+    const contributionStats = calculateContributionStats(
+        backendData.contributions.contributionDays,
+        backendData.year
+    );
+
+    const userData = backendData.user;
+    const repositories = backendData.repositories;
+    const pullRequestStats = backendData.pullRequests;
+    const commitData = backendData.commits;
+
+    const repositoryStats = calculateRepositoryStats(
+      repositories,
+      backendData.year
+    );
 
     const commitEstimates = calculateCommitEstimates(commitData);
 
-    const currentYear = new Date().getFullYear();
 
     const receiptData = {
     user: {
-        username: userData.login,
-        name: userData.name,
-        avatar: userData.avatar_url,
-        profileUrl: userData.html_url
+    username: userData.username,
+    name: userData.name,
+    avatar: userData.avatar,
+    profileUrl: userData.profileUrl
     },
 
-    year: currentYear,
+    year: backendData.year,
+    contributions: contributionStats,
 
     repositories: repositoryStats,
 
@@ -71,6 +81,7 @@ usernameForm.addEventListener("submit", async (event) => {
     };
 
 console.log("Complete Receipt Data:", receiptData);
+console.log("Contribution Statistics:", receiptData.contributions);
 
 const finalReceipt = generateReceipt(receiptData);
 
@@ -85,36 +96,17 @@ renderReceipt(finalReceipt);
 
     console.log("Repository Statistics:", repositoryStats);
 
-    console.log("GitHub User Data:", userData);
-    console.log("User Repositories:", repositories);
+    
 
 
 
-    statusElement.textContent = `Successfully fetched ${userData.login}'s profile!`;
+    statusElement.textContent = `Successfully fetched ${userData.username}'s profile!`;
 
   } catch (error) {
     statusElement.textContent = error.message;
     console.error(error);
   }
 });
-
-
-
-
-const sampleContributionDays = [
-  { date: "2026-01-01", contributionCount: 2 },
-  { date: "2026-01-02", contributionCount: 5 },
-  { date: "2026-01-03", contributionCount: 0 },
-  { date: "2026-01-04", contributionCount: 3 },
-  { date: "2026-01-05", contributionCount: 1 },
-  { date: "2026-01-06", contributionCount: 4 },
-  { date: "2026-01-07", contributionCount: 0 }
-];
-
-console.log(
-  "Contribution Statistics:",
-  calculateContributionStats(sampleContributionDays, 2026)
-);
 
 
 function renderReceipt(data) {

@@ -1,0 +1,392 @@
+/* Reusable pieces: palette selector, theme switch, coffee link, printer, tray,
+   buttons, social links. */
+
+/* ---------- Palette selector (liquid highlight) ---------- */
+.pal {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 3px;
+  background: var(--well);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+/* Two blobs sit under the buttons. An SVG "goo" filter merges them, so when the
+   selection moves the highlight stretches like a droplet. */
+.pal__goo {
+  position: absolute;
+  inset: 3px;
+  filter: url(#gr-goo);
+  pointer-events: none;
+}
+
+.pal__blob {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 33.3333%;
+  border-radius: 2px;
+  background: var(--text);
+  transition: transform .55s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.pal__blob--lag {
+  transition: transform .85s cubic-bezier(.25, .8, .3, 1) .05s;
+}
+
+:root[data-palette="oxblood"] .pal__blob { transform: translateX(100%); }
+:root[data-palette="carbon"] .pal__blob { transform: translateX(200%); }
+
+.pal__btn {
+  position: relative;
+  z-index: 1;
+  min-width: 96px;
+  min-height: 36px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: transparent;
+  border: 0;
+  border-radius: 2px;
+  font-size: 12px;
+  letter-spacing: .1em;
+  color: var(--text);
+  transition: color .35s ease;
+}
+
+.pal__btn[aria-pressed="true"] {
+  color: var(--inv);
+}
+
+/* Little two-tone chip showing the palette's two main colours. */
+.pal__sw {
+  width: 12px;
+  height: 12px;
+  border: 1px solid currentColor;
+  background: linear-gradient(135deg, var(--a) 50%, var(--b) 50%);
+}
+
+.pal__btn[data-palette-choice="forest"] { --a: #0E2219; --b: #F2EBD9; }
+.pal__btn[data-palette-choice="oxblood"] { --a: #2A0B0F; --b: #F3E9DA; }
+.pal__btn[data-palette-choice="carbon"] { --a: #0D0C0A; --b: #F1EBDD; }
+
+/* ---------- Theme switch ---------- */
+.theme-switch {
+  min-width: 64px;
+  min-height: 44px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+}
+
+.theme-switch__track {
+  position: relative;
+  display: block;
+  width: 56px;
+  height: 30px;
+  background: var(--well);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+}
+
+.theme-switch__thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--text);
+  color: var(--inv);
+  transform: translateX(0);
+  transition: transform .5s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.theme-switch[aria-checked="true"] .theme-switch__thumb {
+  transform: translateX(26px);
+}
+
+.theme-switch__icon {
+  position: absolute;
+  transition: opacity .4s ease, transform .5s ease;
+}
+
+/* checked = dark mode: show the moon. Unchecked = light mode: show the sun. */
+.theme-switch__icon--sun { opacity: 1; transform: rotate(0); }
+.theme-switch__icon--moon { opacity: 0; transform: rotate(90deg); }
+
+.theme-switch[aria-checked="true"] .theme-switch__icon--sun { opacity: 0; transform: rotate(-90deg); }
+.theme-switch[aria-checked="true"] .theme-switch__icon--moon { opacity: 1; transform: rotate(0); }
+
+/* ---------- Coffee link ---------- */
+.coffee {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  font-size: 12px;
+  letter-spacing: .1em;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.coffee--quiet {
+  padding: 0;
+  border: 0;
+  font-size: 13px;
+  letter-spacing: .08em;
+}
+
+.coffee__cup {
+  transition: transform .35s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.coffee:hover .coffee__cup,
+.coffee:focus-visible .coffee__cup {
+  transform: rotate(-14deg);
+}
+
+/* Underline that draws in on hover. */
+.ul {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0 1px;
+  transition: background-size .35s ease;
+}
+
+.coffee:hover .ul,
+.coffee:focus-visible .ul {
+  background-size: 100% 1px;
+}
+
+/* ---------- Sweep hover (inverted copy wipes in from below) ---------- */
+.sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.sweep__fill {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--text);
+  color: var(--surface);
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path .45s cubic-bezier(.7, 0, .2, 1);
+}
+
+.sweep:hover .sweep__fill,
+.sweep:focus-visible .sweep__fill {
+  clip-path: inset(0 0 0 0);
+}
+
+/* ---------- Social links ---------- */
+.social {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--muted);
+  border-radius: 2px;
+  font-size: 12px;
+  letter-spacing: .1em;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.social svg {
+  flex: none;
+}
+
+/* ---------- Printer (form panel) ---------- */
+.printer__panel {
+  width: 100%;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--d2);
+  color: var(--d-text);
+  border-radius: 6px 6px 0 0;
+  text-align: left;
+}
+
+.printer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  letter-spacing: .14em;
+}
+
+.printer__state {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.printer__led {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--d-acc);
+}
+
+.printer__fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field--user { flex: 2 1 220px; }
+.field--year { flex: 1 1 110px; }
+
+.field__label {
+  font-size: 12px;
+  letter-spacing: .12em;
+}
+
+.field__control {
+  position: relative;
+}
+
+.field__prefix {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--d-muted);
+  pointer-events: none;
+}
+
+.field__input {
+  display: block;
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  background: var(--d0);
+  color: var(--d-text);
+  border: 1px solid var(--d-muted);
+  border-radius: 2px;
+}
+
+.field__input--user { padding-left: 32px; }
+
+.field__input--select {
+  padding-right: 36px;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.field__chevron {
+  position: absolute;
+  right: 12px;
+  top: 17px;
+  pointer-events: none;
+  stroke: var(--d-text);
+}
+
+.btn {
+  height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 2px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+.btn--print {
+  flex: 1 1 160px;
+  background: var(--d-text);
+  color: var(--d-ink);
+  transition: filter .2s ease, transform .1s ease;
+}
+
+.btn--print:hover { filter: brightness(.92); }
+.btn--print:active { transform: translateY(2px); }
+.btn--print:disabled { opacity: .6; cursor: default; transform: none; filter: none; }
+
+.printer__status {
+  min-height: 1.5em;
+  font-size: 13px;
+  letter-spacing: .06em;
+}
+
+.printer__lip {
+  width: 100%;
+  height: 14px;
+  background: var(--d2);
+}
+
+/* ---------- Tray (where the receipt will print) ---------- */
+/* font-size here sets the receipt's size: the paper is 42ch wide, so Step 2's
+   receipt drops into this same box. */
+.tray {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0 clamp(10px, 3vw, 20px) 20px;
+  background: var(--d1);
+  border-radius: 0 0 6px 6px;
+  font-size: clamp(10px, 3.2vw, 14px);
+}
+
+.tray__slot {
+  position: absolute;
+  z-index: 2;
+  top: -10px;
+  left: 8px;
+  right: 8px;
+  height: 12px;
+  background: var(--d0);
+  border-radius: 0 0 2px 2px;
+}
+
+.tray__empty[hidden] { display: none; }
+
+.tray__empty {
+  width: 42ch;
+  max-width: 100%;
+  min-height: 22em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2em 2ch;
+  text-align: center;
+  line-height: 1.7;
+  letter-spacing: .14em;
+  color: var(--d-text);
+  border: 1px dashed var(--d-muted);
+  border-top: 0;
+  font-weight: 700;
+}
+
+/* The real receipt and its tray loading/error states live in receipt.css. */

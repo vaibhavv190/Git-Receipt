@@ -1,0 +1,214 @@
+/* Page structure: header, hero, steps, footer. */
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-inline: clamp(16px, 4vw, 40px);
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  container-type: inline-size;
+}
+
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  min-height: 64px;
+  padding-block: 8px;
+}
+
+.site-header .wordmark {
+  margin-right: auto;
+}
+
+/* Narrow header: palette selector drops to its own full-width row and the
+   coffee link shrinks to an icon. Uses a container query, so it reacts to the
+   header's own width rather than the screen's. */
+@container (max-width: 720px) {
+  .pal { order: 3; flex: 1 1 100%; }
+  .coffee__label { display: none; }
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(32px, 6vw, 64px) clamp(16px, 4vw, 40px) 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.hero__eyebrow {
+  font-size: 12px;
+  letter-spacing: .16em;
+  color: var(--muted);
+}
+
+.hero__title {
+  margin-top: 16px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(52px, 9.4vw, 120px);
+  line-height: .92;
+  letter-spacing: .01em;
+  text-transform: uppercase;
+}
+
+.hero__lede {
+  max-width: 520px;
+  margin-top: 20px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.printer {
+  width: 100%;
+  max-width: 640px;
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ---------- Steps ---------- */
+.steps {
+  width: 100%;
+  max-width: 1200px;
+  margin: 72px auto;
+  padding-inline: clamp(16px, 4vw, 40px);
+}
+
+.steps__label {
+  margin-bottom: 16px;
+  font-size: 12px;
+  letter-spacing: .16em;
+  color: var(--muted);
+}
+
+.steps__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding-top: 12px;
+  border-top: 1px dashed var(--muted);
+}
+
+.step__n {
+  font-size: 12px;
+  letter-spacing: .12em;
+  color: var(--muted);
+}
+
+.step__title {
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+
+.step__body {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ---------- Footer ---------- */
+.site-footer-wrap {
+  margin-top: auto;
+}
+
+/* Torn-paper top edge, echoing the receipt. */
+.zigzag {
+  display: block;
+  width: 100%;
+  height: 12px;
+  margin-bottom: -1px;
+}
+
+.zigzag polygon {
+  fill: var(--surface);
+}
+
+.site-footer {
+  background: var(--surface);
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-block: 40px 28px;
+}
+
+.site-footer__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.site-footer__brand {
+  flex: 1 1 260px;
+  max-width: 380px;
+}
+
+.site-footer__brand .wordmark {
+  font-size: 34px;
+}
+
+.site-footer__tagline {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.site-footer__label {
+  margin-bottom: 12px;
+  font-size: 12px;
+  letter-spacing: .16em;
+  color: var(--muted);
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer__rule {
+  height: 1px;
+  background: var(--line);
+}
+
+.site-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  font-size: 12px;
+  line-height: 1.6;
+  letter-spacing: .08em;
+  color: var(--muted);
+}

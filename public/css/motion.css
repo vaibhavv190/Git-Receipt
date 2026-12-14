@@ -1,0 +1,13 @@
+/* Global reduced-motion safety net. Component-specific motion (palette goo,
+   theme switch, sweeps, the receipt's feed/stamp) lives next to each
+   component in components.css / receipt.css and already respects
+   prefers-reduced-motion on its own; this is the global backstop. */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: .01ms !important;
+  }
+}

@@ -1,0 +1,251 @@
+/* The printed receipt itself: a flat 42ch-wide "paper" node. Flat colours and
+   no clip-path/filter/mask, so html2canvas can export it pixel-for-pixel. */
+
+.receipt {
+  position: relative;
+  width: 42ch;
+  max-width: 100%;
+  padding: 2em 2ch 2.4em;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 1em;
+  line-height: 1.5;
+}
+
+.receipt[hidden] { display: none; }
+
+/* Reveal: the receipt feeds out of the slot. Purely visual -- the content
+   underneath is already complete, so nothing waits on this to finish. */
+.receipt {
+  clip-path: inset(0 0 0 0);
+}
+
+.receipt.is-feeding {
+  animation: gr-feed .9s cubic-bezier(.22, .68, 0, 1) both;
+}
+
+@keyframes gr-feed {
+  from { clip-path: inset(0 0 100% 0); transform: translateY(-6px); }
+  to { clip-path: inset(0 0 0 0); transform: translateY(0); }
+}
+
+.receipt.is-stamping .receipt__stamp {
+  animation: gr-stamp .4s cubic-bezier(.34, 1.56, .64, 1) .55s both;
+}
+
+@keyframes gr-stamp {
+  0% { opacity: 0; transform: scale(2.4) rotate(-14deg); }
+  60% { opacity: 1; }
+  100% { opacity: 1; transform: scale(1) rotate(-8deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .receipt.is-feeding,
+  .receipt.is-stamping .receipt__stamp {
+    animation: none;
+  }
+}
+
+.receipt__center { text-align: center; }
+
+.receipt__brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.6em;
+  letter-spacing: .04em;
+}
+
+.receipt__sub {
+  margin-top: .3em;
+  font-size: .78em;
+  letter-spacing: .14em;
+  color: var(--faded);
+}
+
+.receipt__hr {
+  margin: 1em 0;
+  border: 0;
+  border-top: 1px dashed var(--faded);
+}
+
+.receipt__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1ch;
+  font-size: .78em;
+  color: var(--faded);
+}
+
+.receipt__section-title {
+  margin: 1.1em 0 .5em;
+  font-size: .78em;
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+
+.receipt__row {
+  display: flex;
+  align-items: baseline;
+  gap: .5ch;
+  margin: .25em 0;
+}
+
+.receipt__row-label { flex: none; }
+
+.receipt__row-fill {
+  flex: 1 1 auto;
+  border-bottom: 1px dotted var(--faded);
+  transform: translateY(-.3em);
+}
+
+.receipt__row-value {
+  flex: none;
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.receipt__row--estimate .receipt__row-value::after {
+  content: " ~";
+  font-weight: 400;
+}
+
+.receipt__footnote {
+  margin-top: 1em;
+  font-size: .74em;
+  line-height: 1.6;
+  color: var(--faded);
+}
+
+.receipt__finish {
+  margin-top: 1.2em;
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+.receipt__finish-sub {
+  margin-top: .25em;
+  font-weight: 400;
+  letter-spacing: .08em;
+  color: var(--faded);
+}
+
+.receipt__stamp {
+  display: inline-block;
+  margin-top: 1em;
+  padding: .3em .8em;
+  border: 2px solid var(--rc-acc);
+  border-radius: 2px;
+  color: var(--rc-acc);
+  font-weight: 700;
+  letter-spacing: .14em;
+  transform: rotate(-8deg);
+}
+
+/* Barcode: a deterministic set of bars, no image. */
+.receipt__barcode {
+  display: flex;
+  align-items: stretch;
+  gap: 1px;
+  height: 2.6em;
+  margin-top: 1.1em;
+}
+
+.receipt__barcode span {
+  flex: 0 0 auto;
+  background: var(--ink);
+}
+
+.receipt__id {
+  margin-top: .4em;
+  text-align: center;
+  font-size: .76em;
+  letter-spacing: .1em;
+  color: var(--faded);
+}
+
+/* Zigzag tear edge at the bottom of the paper. */
+.receipt__tear {
+  display: block;
+  width: 100%;
+  height: 10px;
+  margin-top: 1.4em;
+  fill: var(--shade);
+}
+
+.receipt__actions[hidden] { display: none; }
+
+.receipt__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 42ch;
+  max-width: 100%;
+  margin-top: 16px;
+}
+
+.btn--tear {
+  flex: 1 1 160px;
+  background: var(--text);
+  color: var(--inv);
+}
+
+.btn--tear:hover { filter: brightness(.92); }
+.btn--tear:disabled { opacity: .6; cursor: default; }
+
+.btn--ghost {
+  flex: 0 0 auto;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+
+/* ---------- Tray states (loading / error) ---------- */
+.tray__state {
+  width: 42ch;
+  max-width: 100%;
+  min-height: 22em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .6em;
+  padding: 2em 2ch;
+  text-align: center;
+  line-height: 1.7;
+  letter-spacing: .1em;
+  color: var(--d-text);
+  border: 1px dashed var(--d-muted);
+  border-top: 0;
+}
+
+.tray__state[hidden] { display: none; }
+
+.tray__dots::after {
+  content: "";
+  display: inline-block;
+  width: 1.4em;
+  text-align: left;
+  animation: gr-dots 1.2s steps(4, end) infinite;
+}
+
+@keyframes gr-dots {
+  0% { content: ""; }
+  25% { content: "."; }
+  50% { content: ".."; }
+  75% { content: "..."; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tray__dots::after { animation: none; content: "..."; }
+}
+
+.tray__state--error { color: var(--rc-acc, var(--d-acc)); border-color: var(--d-acc); }
+
+.tray__state-message {
+  font-weight: 400;
+  letter-spacing: .04em;
+  color: var(--d-muted);
+}

@@ -1,0 +1,149 @@
+/*
+ * Design tokens: 3 palettes x 2 themes.
+ *
+ * <html data-palette="forest|oxblood|carbon" data-theme="dark|light">
+ *
+ * Layer 1 (--p-*): the raw colours of the active PALETTE.
+ * Layer 2 (--bg, --text ...): what the page uses, picked from layer 1
+ *                             according to the active THEME.
+ *
+ * Components only ever use layer 2, so palette and theme stay independent.
+ */
+
+/* Registering the colours lets the browser animate them, so changing palette
+   or theme fades smoothly instead of snapping. Browsers without @property
+   support simply switch instantly. */
+@property --bg { syntax: "<color>"; inherits: true; initial-value: #0E2219; }
+@property --surface { syntax: "<color>"; inherits: true; initial-value: #153126; }
+@property --line { syntax: "<color>"; inherits: true; initial-value: #324238; }
+@property --text { syntax: "<color>"; inherits: true; initial-value: #F2EBD9; }
+@property --muted { syntax: "<color>"; inherits: true; initial-value: #929788; }
+@property --well { syntax: "<color>"; inherits: true; initial-value: #0E2219; }
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #E2552E; }
+@property --inv { syntax: "<color>"; inherits: true; initial-value: #0E2219; }
+@property --d0 { syntax: "<color>"; inherits: true; initial-value: #0E2219; }
+@property --d1 { syntax: "<color>"; inherits: true; initial-value: #153126; }
+@property --d2 { syntax: "<color>"; inherits: true; initial-value: #324238; }
+@property --d-text { syntax: "<color>"; inherits: true; initial-value: #F2EBD9; }
+@property --d-ink { syntax: "<color>"; inherits: true; initial-value: #0E2219; }
+@property --d-muted { syntax: "<color>"; inherits: true; initial-value: #929788; }
+@property --d-acc { syntax: "<color>"; inherits: true; initial-value: #E2552E; }
+@property --paper { syntax: "<color>"; inherits: true; initial-value: #F2EBD9; }
+@property --ink { syntax: "<color>"; inherits: true; initial-value: #0E2219; }
+@property --faded { syntax: "<color>"; inherits: true; initial-value: #3C4A3F; }
+@property --shade { syntax: "<color>"; inherits: true; initial-value: #E2DDCC; }
+@property --rc-acc { syntax: "<color>"; inherits: true; initial-value: #B53A12; }
+
+/* ---- Layer 1: palettes (Forest is the default) ---- */
+:root,
+:root[data-palette="forest"] {
+  --p-s0: #0E2219;
+  --p-s1: #153126;
+  --p-s2: #324238;
+  --p-paper: #F2EBD9;
+  --p-shade: #E2DDCC;
+  --p-ink: #0E2219;
+  --p-faded: #3C4A3F;
+  --p-muted: #929788;
+  --p-acc-stage: #E2552E;
+  --p-acc-paper: #B53A12;
+}
+
+:root[data-palette="oxblood"] {
+  --p-s0: #2A0B0F;
+  --p-s1: #3A1118;
+  --p-s2: #4A2F2F;
+  --p-paper: #F3E9DA;
+  --p-shade: #E5D9CC;
+  --p-ink: #2A0B0F;
+  --p-faded: #523738;
+  --p-muted: #97837D;
+  --p-acc-stage: #C9A24B;
+  --p-acc-paper: #7D5A10;
+}
+
+:root[data-palette="carbon"] {
+  --p-s0: #0D0C0A;
+  --p-s1: #171512;
+  --p-s2: #31302C;
+  --p-paper: #F1EBDD;
+  --p-shade: #E1DBCE;
+  --p-ink: #0D0C0A;
+  --p-faded: #3B3934;
+  --p-muted: #848078;
+  --p-acc-stage: #D8412F;
+  --p-acc-paper: #C23422;
+}
+
+/* ---- Layer 2: themes. Dark is the default. ---- */
+:root {
+  color-scheme: dark;
+  --bg: var(--p-s0);
+  --surface: var(--p-s1);
+  --line: var(--p-s2);
+  --text: var(--p-paper);
+  --muted: var(--p-muted);
+  --well: var(--p-s0);
+  --accent: var(--p-acc-stage);
+  --inv: var(--p-s0);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: var(--p-shade);
+  --surface: var(--p-paper);
+  --line: color-mix(in srgb, var(--p-ink) 24%, transparent);
+  --text: var(--p-ink);
+  --muted: var(--p-faded);
+  --well: var(--p-shade);
+  --accent: var(--p-acc-paper);
+  --inv: var(--p-paper);
+}
+
+/* The printer and the receipt are physical objects: they keep the same
+   colours in both themes, so the receipt stays the centrepiece. */
+:root {
+  --d0: var(--p-s0);
+  --d1: var(--p-s1);
+  --d2: var(--p-s2);
+  --d-text: var(--p-paper);
+  --d-ink: var(--p-ink);
+  --d-muted: var(--p-muted);
+  --d-acc: var(--p-acc-stage);
+
+  --paper: var(--p-paper);
+  --ink: var(--p-ink);
+  --faded: var(--p-faded);
+  --shade: var(--p-shade);
+  --rc-acc: var(--p-acc-paper);
+}
+
+/* Smooth palette / theme changes: animate the registered colours once, on the
+   root, and every element that uses them follows. */
+html {
+  transition:
+    --bg .5s cubic-bezier(.4, 0, .2, 1),
+    --surface .5s cubic-bezier(.4, 0, .2, 1),
+    --line .5s cubic-bezier(.4, 0, .2, 1),
+    --text .5s cubic-bezier(.4, 0, .2, 1),
+    --muted .5s cubic-bezier(.4, 0, .2, 1),
+    --well .5s cubic-bezier(.4, 0, .2, 1),
+    --accent .5s cubic-bezier(.4, 0, .2, 1),
+    --inv .5s cubic-bezier(.4, 0, .2, 1),
+    --d0 .5s cubic-bezier(.4, 0, .2, 1),
+    --d1 .5s cubic-bezier(.4, 0, .2, 1),
+    --d2 .5s cubic-bezier(.4, 0, .2, 1),
+    --d-text .5s cubic-bezier(.4, 0, .2, 1),
+    --d-ink .5s cubic-bezier(.4, 0, .2, 1),
+    --d-muted .5s cubic-bezier(.4, 0, .2, 1),
+    --d-acc .5s cubic-bezier(.4, 0, .2, 1),
+    --paper .5s cubic-bezier(.4, 0, .2, 1),
+    --ink .5s cubic-bezier(.4, 0, .2, 1),
+    --faded .5s cubic-bezier(.4, 0, .2, 1),
+    --shade .5s cubic-bezier(.4, 0, .2, 1),
+    --rc-acc .5s cubic-bezier(.4, 0, .2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { transition: none; }
+}

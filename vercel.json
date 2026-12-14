@@ -1,0 +1,9 @@
+
+{
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://git-receipt.onrender.com/api/$1"
+    }
+  ]
+}
